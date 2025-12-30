@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>🌟 RPG Maker AI Translator Pro v4.0 - Live Preview Edition</title>
+    <meta name="description" content="Professional RPG Maker translation tool with LIVE PREVIEW, real-time translation monitoring, and advanced UI powered by DeepSeek AI.">
+    <meta name="keywords" content="RPG Maker, live translation, real-time preview, DeepSeek AI, professional translator, MV, MZ">
+    <meta name="author" content="RPG Maker Community">
+    
+    <!-- PWA Support -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+    <link rel="preload" href="style.css" as="style">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onerror="this.onerror=null;this.href='data:text/css;base64,LyogRmFsbGJhY2sgZm9yIEZvbnQgQXdlc29tZSAqLw==';">
+    
+    <!-- Fallback for Font Awesome -->
+    <style>
+        .fas, .fab, .far {
+            font-family: Arial, sans-serif;
+            font-style: normal;
+            font-weight: normal;
+        }
+        .fa-language::before { content: "🌐"; }
+        .fa-robot::before { content: "🤖"; }
+        .fa-desktop::before { content: "💻"; }
+        .fa-mobile-alt::before { content: "📱"; }
+        .fa-tablet-alt::before { content: "📱"; }
+        .fa-eye::before { content: "👁"; }
+        .fa-brain::before { content: "🧠"; }
+        .fa-rocket::before { content: "🚀"; }
+        .fa-shield-alt::before { content: "🛡"; }
+        .fa-key::before { content: "🔑"; }
+        .fa-upload::before { content: "📤"; }
+        .fa-download::before { content: "📥"; }
+        .fa-play::before { content: "▶"; }
+        .fa-pause::before { content: "⏸"; }
+        .fa-stop::before { content: "⏹"; }
+        .fa-check::before { content: "✅"; }
+        .fa-times::before { content: "❌"; }
+        .fa-warning::before { content: "⚠"; }
+        .fa-info-circle::before { content: "ℹ"; }
+        .fa-lightbulb::before { content: "💡"; }
+        .fa-magic::before { content: "✨"; }
+        .fa-star::before { content: "⭐"; }
+        .fa-filter::before { content: "🔍"; }
+        .fa-layer-group::before { content: "📚"; }
+        .fa-gamepad::before { content: "🎮"; }
+        .fa-globe::before { content: "🌍"; }
+        .fa-flag::before { content: "🏳"; }
+        .fa-lock::before { content: "🔒"; }
+        .fa-plug::before { content: "🔌"; }
+        .fa-cloud-upload-alt::before { content: "☁"; }
+        .fa-file::before { content: "📄"; }
+        .fa-folder-open::before { content: "📂"; }
+        .fa-mouse-pointer::before { content: "👆"; }
+        .fa-hand-paper::before { content: "✋"; }
+        .fa-check-circle::before { content: "✔"; }
+        .fa-list::before { content: "📋"; }
+        .fa-trash::before { content: "🗑"; }
+        .fa-chevron-up::before { content: "⬆"; }
+        .fa-chevron-down::before { content: "⬇"; }
+    </style>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    
+    <!-- Enhanced Responsive Styles -->
+    <style>
+        /* Loading screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(99, 102, 241, 0.3);
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-xl);
+            display: none;
+            z-index: var(--z-toast);
+            min-width: 300px;
+            max-width: 400px;
+        }
+        
+        .toast.show {
+            display: flex;
+            animation: slideInRight 0.3s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .toast-icon {
+            margin-right: var(--space-md);
+            font-size: 1.5rem;
+        }
+        
+        .toast-content {
+            flex: 1;
+        }
+        
+        .toast-title {
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+        
+        .toast-message {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0;
+            margin-left: var(--space-sm);
+        }
+        
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--danger); }
+        .toast.warning { border-left: 4px solid var(--warning); }
+        .toast.info { border-left: 4px solid var(--info); }
+        
+        /* Log Container */
+        .log-container {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            margin-top: var(--space-lg);
+        }
+        
+        .log-entry {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-xs) 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+        
+        .log-icon {
+            width: 16px;
+            text-align: center;
+        }
+        
+        .log-time {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            min-width: 80px;
+        }
+        
+        .log-message {
+            flex: 1;
+            color: var(--text-secondary);
+        }
+        
+        .log-entry.log-success .log-icon { color: var(--success); }
+        .log-entry.log-error .log-icon { color: var(--danger); }
+        .log-entry.log-warning .log-icon { color: var(--warning); }
+        .log-entry.log-info .log-icon { color: var(--info); }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>🌟 RPG Maker AI Translator Pro</h2>
+            <p>Đang khởi tạo giao diện chuyên nghiệp...</p>
+        </div>
+    </div>
+
+    <!-- Mobile Detection Notice -->
+    <div id="mobileNotice" class="mobile-notice" style="display: none;">
+        <i class="fas fa-mobile-alt"></i>
+        <span>Chế độ Mobile được kích hoạt</span>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <!-- Header - PRO EDITION -->
+        <header class="header pro-header">
+            <div class="cosmic-background">
+                <div class="stars"></div>
+                <div class="nebula"></div>
+            </div>
+            <div class="logo pro-logo">
+                <div class="logo-icon holographic">
+                    <i class="fas fa-language"></i>
+                    <div class="logo-sparkle">✨</div>
+                    <div class="logo-glow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 class="glitch-text">RPG Maker AI Translator</h1>
+                    <div class="logo-subtitle pro-badge">PRO v4.0</div>
+                    <div class="logo-tagline">Live Preview Edition</div>
+                </div>
+            </div>
+            <div class="subtitle pro-subtitle">
+                <i class="fas fa-robot ai-icon"></i>
+                <span>Powered by DeepSeek AI</span>
+                <div class="ai-indicator pro-ai">
+                    <div class="ai-pulse quantum"></div>
+                    <span>Advanced AI Active</span>
+                </div>
+            </div>
+            <div class="header-badges pro-badges">
+                <span class="badge badge-success holographic">
+                    <i class="fas fa-desktop"></i> Desktop
+                </span>
+                <span class="badge badge-info holographic">
+                    <i class="fas fa-mobile-alt"></i> Mobile
+                </span>
+                <span class="badge badge-warning holographic">
+                    <i class="fas fa-tablet-alt"></i> Tablet
+                </span>
+                <span class="badge badge-new live-preview">
+                    <i class="fas fa-eye"></i> LIVE PREVIEW
+                </span>
+            </div>
+            <div class="header-stats pro-stats">
+                <div class="stat-item cosmic">
+                    <i class="fas fa-brain"></i>
+                    <span>Smart Filtering</span>
+                </div>
+                <div class="stat-item cosmic">
+                    <i class="fas fa-eye"></i>
+                    <span>Live Preview</span>
+                </div>
+                <div class="stat-item cosmic">
+                    <i class="fas fa-rocket"></i>
+                    <span>High Speed</span>
+                </div>
+                <div class="stat-item cosmic">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Start Guide -->
+        <section class="card quick-guide">
+            <div class="card-header">
+                <i class="fas fa-rocket"></i>
+                <h2>Hướng dẫn nhanh</h2>
+                <div class="guide-badges">
+                    <span class="mini-badge">3 bước</span>
+                    <span class="mini-badge">< 2 phút</span>
+                </div>
+                <button class="btn btn-small btn-collapse" id="toggleGuide">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+            </div>
+            <div class="card-body" id="guideContent">
+                <div class="guide-steps">
+                    <div class="guide-step">
+                        <div class="step-number">
+                            <i class="fas fa-key"></i>
+                            <span>1</span>
+                        </div>
+                        <div class="step-content">
+                            <h4>🔑 Nhập API Key</h4>
+                            <p>Lấy miễn phí tại <a href="https://platform.deepseek.com" target="_blank" rel="noopener">DeepSeek Platform</a></p>
+                            <div class="step-tip">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Tip: API key được lưu an toàn trong trình duyệt</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-step">
+                        <div class="step-number">
+                            <i class="fas fa-upload"></i>
+                            <span>2</span>
+                        </div>
+                        <div class="step-content">
+                            <h4>📁 Chọn file JSON</h4>
+                            <p>Hỗ trợ Map, CommonEvents, Database files (MV/MZ)</p>
+                            <div class="step-features">
+                                <span class="feature-tag">Drag & Drop</span>
+                                <span class="feature-tag">Multi-select</span>
+                                <span class="feature-tag">Folder Upload</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-step">
+                        <div class="step-number">
+                            <i class="fas fa-magic"></i>
+                            <span>3</span>
+                        </div>
+                        <div class="step-content">
+                            <h4>⚡ Cấu hình & Dịch</h4>
+                            <p>Smart filtering tự động loại bỏ plugin names, file paths</p>
+                            <div class="step-highlight">
+                                <i class="fas fa-brain"></i>
+                                <span>AI sẽ chỉ dịch nội dung quan trọng!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="guide-features">
+                    <h4><i class="fas fa-star"></i> Tính năng nổi bật</h4>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-filter"></i>
+                            <span>Smart Filtering</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Batch Processing</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Mobile Ready</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-download"></i>
+                            <span>Auto Download</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- API Configuration Section -->
+            <section class="card api-config">
+                <div class="card-header">
+                    <i class="fas fa-key"></i>
+                    <h2>Cấu hình API</h2>
+                    <span class="status-indicator" id="apiStatus">
+                        <i class="fas fa-circle"></i>
+                        <span>Chưa kết nối</span>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="apiKey">
+                            <i class="fas fa-lock"></i>
+                            DeepSeek API Key
+                        </label>
+                        <div class="input-with-button">
+                            <input 
+                                type="password" 
+                                id="apiKey" 
+                                placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx"
+                                class="input-field"
+                                autocomplete="off"
+                            >
+                            <button type="button" class="btn-icon" id="toggleApiKey" title="Hiện/Ẩn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button type="button" class="btn-icon btn-test" id="testApiKey" title="Test kết nối">
+                                <i class="fas fa-plug"></i>
+                            </button>
+                        </div>
+                        <small class="help-text">
+                            <i class="fas fa-info-circle"></i>
+                            Đăng ký miễn phí tại: <a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a>
+                            <br>
+                            <i class="fas fa-shield-alt"></i>
+                            API key được mã hóa và lưu trữ an toàn trong trình duyệt
+                        </small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sourceLanguage">
+                                <i class="fas fa-globe"></i>
+                                Ngôn ngữ nguồn
+                            </label>
+                            <select id="sourceLanguage" class="input-field">
+                                <option value="ja">🇯🇵 Tiếng Nhật</option>
+                                <option value="en">🇺🇸 Tiếng Anh</option>
+                                <option value="zh">🇨🇳 Tiếng Trung</option>
+                                <option value="ko">🇰🇷 Tiếng Hàn</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="targetLanguage">
+                                <i class="fas fa-flag"></i>
+                                Ngôn ngữ đích
+                            </label>
+                            <select id="targetLanguage" class="input-field">
+                                <option value="vi">🇻🇳 Tiếng Việt</option>
+                                <option value="en">🇺🇸 Tiếng Anh</option>
+                                <option value="zh">🇨🇳 Tiếng Trung</option>
+                                <option value="ja">🇯🇵 Tiếng Nhật</option>
+                                <option value="ko">🇰🇷 Tiếng Hàn</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gameType">
+                            <i class="fas fa-gamepad"></i>
+                            Loại game
+                        </label>
+                        <select id="gameType" class="input-field">
+                            <option value="auto">🔍 Tự động phát hiện</option>
+                            <option value="mv">📦 RPG Maker MV</option>
+                            <option value="mz">🎮 RPG Maker MZ</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Translation Options -->
+            <section class="card translation-options">
+                <div class="card-header">
+                    <i class="fas fa-cogs"></i>
+                    <h2>Tùy chọn dịch thuật</h2>
+                </div>
+                <div class="card-body">
+                    <div class="options-grid">
+                        <div class="option-group">
+                            <h4><i class="fas fa-language"></i> Nội dung dịch</h4>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="translateDialogue" checked>
+                                <span>
+                                    <strong>Hội thoại</strong>
+                                    <small>Dịch các đoạn hội thoại trong game</small>
+                                </span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="translateNames" checked>
+                                <span>
+                                    <strong>Tên nhân vật</strong>
+                                    <small>Dịch tên nhân vật, skill, item</small>
+                                </span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="translateDescriptions" checked>
+                                <span>
+                                    <strong>Mô tả</strong>
+                                    <small>Dịch mô tả item, skill, status</small>
+                                </span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="translateNotes">
+                                <span>
+                                    <strong>Notes (Cẩn thận)</strong>
+                                    <small>Dịch note tags - có thể chứa plugin code</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-shield-alt"></i> Bảo vệ & An toàn</h4>
+                            <label class="checkbox-label protected-option">
+                                <input type="checkbox" id="smartFiltering" checked>
+                                <span>
+                                    <strong>Smart Filtering</strong>
+                                    <small>Tự động loại bỏ plugin tags, file paths</small>
+                                </span>
+                            </label>
+                            <label class="checkbox-label protected-option">
+                                <input type="checkbox" id="pluginProtection" checked>
+                                <span>
+                                    <strong>Plugin Protection</strong>
+                                    <small>Bảo vệ plugin code khỏi bị dịch</small>
+                                </span>
+                            </label>
+                            <div class="form-group">
+                                <label for="safeMode">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Chế độ an toàn
+                                </label>
+                                <select id="safeMode" class="input-field">
+                                    <option value="balanced">⚖️ Cân bằng (Khuyến nghị)</option>
+                                    <option value="strict">🛡️ Nghiêm ngặt (An toàn nhất)</option>
+                                    <option value="aggressive">⚡ Tích cực (Dịch nhiều hơn)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-brain"></i> AI & Chất lượng</h4>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="contextAware" checked>
+                                <span>
+                                    <strong>Context-Aware</strong>
+                                    <small>Dịch theo ngữ cảnh thông minh</small>
+                                </span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="qualityCheck" checked>
+                                <span>
+                                    <strong>Quality Check</strong>
+                                    <small>Kiểm tra chất lượng dịch thuật</small>
+                                </span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="preserveFormatting" checked>
+                                <span>
+                                    <strong>Preserve Formatting</strong>
+                                    <small>Giữ nguyên control codes RPG Maker</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="option-group">
+                            <h4><i class="fas fa-cog"></i> Tùy chọn khác</h4>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="skipTranslated">
+                                <span>
+                                    <strong>Skip Translated</strong>
+                                    <small>Bỏ qua text đã được dịch</small>
+                                </span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="autoDownload">
+                                <span>
+                                    <strong>Auto Download</strong>
+                                    <small>Tự động tải xuống khi hoàn thành</small>
+                                </span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="backupOriginal" checked>
+                                <span>
+                                    <strong>Backup Original</strong>
+                                    <small>Sao lưu file gốc trước khi dịch</small>
+                                </span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="debugMode">
+                                <span>
+                                    <strong>Debug Mode</strong>
+                                    <small>Hiển thị thông tin debug chi tiết</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Batch Size Setting -->
+                    <div class="form-group">
+                        <label for="batchSize">
+                            <i class="fas fa-layer-group"></i>
+                            Batch Size
+                            <span class="value-badge" id="batchSizeValue">10</span>
+                        </label>
+                        <input 
+                            type="range" 
+                            id="batchSize" 
+                            class="slider"
+                            min="1" 
+                            max="50" 
+                            value="10"
+                        >
+                        <div class="slider-labels">
+                            <span>1 (Chậm, An toàn)</span>
+                            <span>50 (Nhanh, Rủi ro)</span>
+                        </div>
+                        <small class="help-text">
+                            <i class="fas fa-info-circle"></i>
+                            Số lượng đoạn văn bản được dịch cùng lúc. Giá trị cao = nhanh hơn nhưng tốn API hơn.
+                        </small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- File Upload Section -->
+            <section class="card file-upload">
+                <div class="card-header">
+                    <i class="fas fa-upload"></i>
+                    <h2>Tải file lên</h2>
+                    <div class="upload-methods">
+                        <span class="method-badge">
+                            <i class="fas fa-mouse-pointer"></i> Click
+                        </span>
+                        <span class="method-badge">
+                            <i class="fas fa-hand-paper"></i> Drag & Drop
+                        </span>
+                        <span class="method-badge">
+                            <i class="fas fa-folder-open"></i> Browse
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h3>Thả file vào đây hoặc click để chọn</h3>
+                            <p class="upload-subtext">Hỗ trợ file JSON của RPG Maker MV/MZ</p>
+                            
+                            <!-- Multiple Upload Buttons -->
+                            <div class="upload-buttons">
+                                <label for="fileInput" class="btn btn-primary btn-upload">
+                                    <i class="fas fa-file"></i>
+                                    Chọn file
+                                </label>
+                                <label for="folderInput" class="btn btn-secondary btn-upload">
+                                    <i class="fas fa-folder-open"></i>
+                                    Chọn thư mục
+                                </label>
+                            </div>
+                            
+                            <input 
+                                type="file" 
+                                id="fileInput" 
+                                accept=".json"
+                                multiple
+                                style="display: none;"
+                            >
+                            <input 
+                                type="file" 
+                                id="folderInput" 
+                                webkitdirectory
+                                directory
+                                multiple
+                                style="display: none;"
+                            >
+                            
+                            <div class="supported-files">
+                                <small>
+                                    <i class="fas fa-check-circle"></i>
+                                    Map001.json, CommonEvents.json, Actors.json, Items.json, Skills.json...
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File List -->
+                    <div class="file-list-container" id="fileListContainer" style="display: none;">
+                        <div class="file-list-header">
+                            <h3>
+                                <i class="fas fa-list"></i>
+                                Danh sách file (<span id="fileCount">0</span>)
+                            </h3>
+                            <div class="file-list-actions">
+                                <button class="btn btn-small btn-secondary" id="clearFiles">
+                                    <i class="fas fa-trash"></i>
+                                    Xóa tất cả
+                                </button>
+                            </div>
+                        </div>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="action-section">
+                <button class="btn btn-primary btn-large btn-action" id="startTranslation" disabled>
+                    <i class="fas fa-play"></i>
+                    <span>Bắt đầu dịch</span>
+                </button>
+                <button class="btn btn-danger btn-large btn-action" id="stopTranslation" style="display: none;">
+                    <i class="fas fa-stop"></i>
+                    <span>Dừng lại</span>
+                </button>
+                <button class="btn btn-success btn-large btn-action" id="downloadAll" style="display: none;">
+                    <i class="fas fa-download"></i>
+                    <span>Tải xuống tất cả</span>
+                </button>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="card progress-section" id="progressSection" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Tiến trình dịch</h2>
+                    <div class="progress-controls">
+                        <button class="btn btn-small btn-secondary" id="clearLog">
+                            <i class="fas fa-trash"></i>
+                            Xóa log
+                        </button>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="autoScrollLog" checked>
+                            <span>Auto scroll</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Overall Progress -->
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span id="progressText">Đang chuẩn bị...</span>
+                            <span id="progressPercentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Current File Progress -->
+                    <div class="current-file-progress" id="currentFileProgress" style="display: none;">
+                        <div class="file-progress-header">
+                            <span id="currentFile">Đang xử lý...</span>
+                            <div id="fileSpinner" class="spinner-small"></div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="currentFileProgressBar" style="width: 0%"></div>
+                        </div>
+                        <span id="currentFileProgressText">0/0 đoạn văn bản</span>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-file-alt"></i>
+                            <div class="stat-content">
+                                <span class="stat-label">Files đã xử lý</span>
+                                <span class="stat-value" id="filesProcessed">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-language"></i>
+                            <div class="stat-content">
+                                <span class="stat-label">Đoạn đã dịch</span>
+                                <span class="stat-value" id="textsTranslated">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-content">
+                                <span class="stat-label">Thời gian</span>
+                                <span class="stat-value" id="timeElapsed">00:00</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <div class="stat-content">
+                                <span class="stat-label">Chi phí ước tính</span>
+                                <span class="stat-value" id="estimatedCost">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <div class="stat-content">
+                                <span class="stat-label">Tốc độ</span>
+                                <span class="stat-value" id="translationSpeed">0/min</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="stat-content">
+                                <span class="stat-label">Tỷ lệ thành công</span>
+                                <span class="stat-value" id="successRate">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Preview Panel -->
+            <section class="card live-preview-panel" id="livePreviewPanel" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-eye"></i>
+                    <h2>Live Preview</h2>
+                    <div class="preview-controls">
+                        <button class="btn btn-small btn-secondary" id="pausePreview" title="Pause preview">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button class="btn btn-small btn-secondary" id="expandPreview" title="Expand preview">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="translation-stream" id="translationStream">
+                        <!-- Live translation items will appear here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-icon"></div>
+        <div class="toast-content">
+            <div class="toast-title"></div>
+            <div class="toast-message"></div>
+        </div>
+        <button class="toast-close">&times;</button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner-large"></div>
+            <p>Đang xử lý...</p>
+        </div>
+    </div>
+
+    <!-- Log Container (for debugging) -->
+    <div id="logContainer" class="log-container" style="display: none;"></div>
+
+    <!-- Scripts -->
+    <script>
+        // Hide loading screen when page is ready
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                }
+            }, 1000);
+        });
+        
+        // Enhanced mobile detection
+        function detectMobile() {
+            const userAgent = navigator.userAgent.toLowerCase();
+            const isMobile = /android|webos|iphone|ipod|blackberry|iemobile|opera mini/i.test(userAgent);
+            const isTablet = /ipad|android(?!.*mobile)|tablet/i.test(userAgent);
+            
+            if (isMobile || isTablet) {
+                const notice = document.getElementById('mobileNotice');
+                if (notice) {
+                    notice.style.display = 'flex';
+                    setTimeout(() => {
+                        notice.style.display = 'none';
+                    }, 3000);
+                }
+            }
+        }
+        
+        // Initialize mobile detection
+        detectMobile();
+        
+        // Service Worker registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+    <script src="autotrans.js"></script>
+</body>
+</html>
